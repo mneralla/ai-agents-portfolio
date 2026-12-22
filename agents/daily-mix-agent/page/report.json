@@ -1,0 +1,180 @@
+{
+ "date": "2027-01-15",
+ "greeting": "Good morning! Porch Light is #3 on TikTok. Go get it.",
+ "tiktokDate": "Jan 14",
+ "spotifyDate": "Jan 13",
+ "notice": "Sample data: every song here is invented.",
+ "songs": [
+  {
+   "title": "Porch Light",
+   "artist": "Mira Vale",
+   "key": "5A",
+   "bpm": 86,
+   "tiktok": 3,
+   "us": 41,
+   "label": "",
+   "track": "",
+   "clip": "",
+   "matches": [
+    {
+     "title": "Kites at Dusk",
+     "artist": "Kite Season",
+     "key": "5B",
+     "bpm": 88,
+     "tiktok": 7,
+     "us": null,
+     "note": "",
+     "warn": "",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Rewind Me",
+     "artist": "Mira Vale",
+     "key": "5A",
+     "bpm": 86,
+     "tiktok": 22,
+     "us": 35,
+     "note": "",
+     "warn": "",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Backseat Radio",
+     "artist": "Oak & Ember",
+     "key": "5B",
+     "bpm": 94,
+     "tiktok": null,
+     "us": 27,
+     "note": "",
+     "warn": "8 BPM apart, listen first",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Hometown Echo",
+     "artist": "Ada Quill",
+     "key": "5A",
+     "bpm": 90,
+     "tiktok": null,
+     "us": 45,
+     "note": "",
+     "warn": "Sites disagree on the key (5A or 10B), check it in Mix",
+     "track": "",
+     "clip": ""
+    }
+   ]
+  },
+  {
+   "title": "Neon Laundry",
+   "artist": "Dot Matrix",
+   "key": "8A",
+   "bpm": 128,
+   "tiktok": 5,
+   "us": 23,
+   "label": "",
+   "track": "",
+   "clip": "",
+   "matches": [
+    {
+     "title": "Two Left Feet",
+     "artist": "Pocket Disco",
+     "key": "8A",
+     "bpm": 133,
+     "tiktok": 19,
+     "us": 30,
+     "note": "",
+     "warn": "",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Midnight Bodega",
+     "artist": "Nova Reyes",
+     "key": "8B",
+     "bpm": 139,
+     "tiktok": null,
+     "us": 9,
+     "note": "",
+     "warn": "11 BPM apart, listen first",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Static Heart",
+     "artist": "Dot Matrix",
+     "key": "9A",
+     "bpm": 126,
+     "tiktok": null,
+     "us": 21,
+     "note": "",
+     "warn": "",
+     "track": "",
+     "clip": ""
+    }
+   ]
+  },
+  {
+   "title": "Kites at Dusk",
+   "artist": "Kite Season",
+   "key": "5B",
+   "bpm": 88,
+   "tiktok": 7,
+   "us": null,
+   "label": "",
+   "track": "",
+   "clip": "",
+   "matches": [
+    {
+     "title": "Rewind Me",
+     "artist": "Mira Vale",
+     "key": "5A",
+     "bpm": 86,
+     "tiktok": 22,
+     "us": 35,
+     "note": "",
+     "warn": "",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Backseat Radio",
+     "artist": "Oak & Ember",
+     "key": "5B",
+     "bpm": 94,
+     "tiktok": null,
+     "us": 27,
+     "note": "",
+     "warn": "",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Skyline Blues",
+     "artist": "Harlow Finch",
+     "key": "6B",
+     "bpm": 92,
+     "tiktok": null,
+     "us": 61,
+     "note": "",
+     "warn": "",
+     "track": "",
+     "clip": ""
+    },
+    {
+     "title": "Hometown Echo",
+     "artist": "Ada Quill",
+     "key": "5A",
+     "bpm": 90,
+     "tiktok": null,
+     "us": 45,
+     "note": "",
+     "warn": "Sites disagree on the key (5A or 10B), check it in Mix",
+     "track": "",
+     "clip": ""
+    }
+   ]
+  }
+ ]
+}

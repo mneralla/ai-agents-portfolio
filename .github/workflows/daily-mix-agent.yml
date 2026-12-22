@@ -1,0 +1,25 @@
+name: daily-mix-agent
+
+on:
+  pull_request:
+    paths:
+      - "agents/daily-mix-agent/**"
+      - ".github/workflows/daily-mix-agent.yml"
+  push:
+    branches: [main]
+    paths:
+      - "agents/daily-mix-agent/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agents/daily-mix-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm test
+      - run: npm run sample:check

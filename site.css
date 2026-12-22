@@ -1,0 +1,17 @@
+/* Shared by the portfolio page and both demos. */
+:root{color-scheme:light;--ink:#22101c;--paper:#ffd3e0;--white:#fff7fa;--hot:#ff5c2b;--green:#0c5b44;--mint:#bfeed6;--soft:#5b3a4c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bowlby One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+.btn{font:700 16px/1.1 Figtree,system-ui,sans-serif;min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:23px;border:2px solid currentColor;background:none;color:inherit;text-decoration:none;cursor:pointer}
+.solid{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav.top{padding:18px 0}nav.top .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-weight:700}
+nav.top a{min-height:32px;display:inline-flex;align-items:center}
+footer.end{background:var(--ink);color:var(--white);padding:34px 0 44px}footer.end .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

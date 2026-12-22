@@ -1,0 +1,11 @@
+{
+  "name": "daily-mix-agent",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "sample": "node scripts/build-sample.js",
+    "sample:check": "node scripts/build-sample.js --check"
+  }
+}

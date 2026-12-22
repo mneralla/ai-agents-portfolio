@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Mix Agent demo</title>
+<meta name="description" content="Turn the key wheel and see which songs mix.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../../site.css">
+<style>
+body{background:var(--hot)}
+h1{font-size:clamp(32px,6vw,58px)}.lead{max-width:58ch;margin:12px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips .btn[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 48px;padding-block:26px 44px;align-items:start}@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
+#wheel{display:block;width:100%;max-width:500px;margin:auto}
+#wheel path{stroke:var(--hot);stroke-width:3;cursor:pointer;fill:#43243a}#wheel .next path{fill:#ff9fbd}#wheel .same path{fill:var(--paper)}#wheel .on path{fill:#fff}
+#wheel text{pointer-events:none;font:19px "Bowlby One",sans-serif;text-anchor:middle;fill:#ffe9f0}#wheel .next text,#wheel .same text,#wheel .on text{fill:var(--ink)}
+#wheel g:focus-visible{outline:none}#wheel g:focus-visible path{stroke:#fff;stroke-width:6}
+#wheel .mid{font-size:44px;fill:var(--ink)}#wheel .mid2{font:700 17px Figtree,sans-serif;fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;font-weight:600;font-size:15px;margin-top:10px}.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+label{display:block;font-weight:700;margin-top:18px}input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+.res{background:var(--ink);color:var(--white);padding:26px 24px;border-radius:6px}.res h2{font-size:26px}.res>p{margin-top:6px;color:#e9c6d6}
+.res :focus-visible{outline-color:#fff}
+#hits{list-style:none;margin:14px 0 0;padding:0}#hits li{border-top:1.5px solid #5a3a4e;padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+#hits b{font-size:19px;line-height:1.25}#hits small{display:block;font-size:15px;color:#e9c6d6}#hits em{font-style:normal;font-weight:600;color:#ffb199;font-size:15px;display:block}
+details{margin-top:12px;border-top:1.5px solid #5a3a4e;padding-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details ul{margin:0;padding:0;list-style:none;font-size:15px}details li{padding:4px 0;display:flex;justify-content:space-between;gap:16px}details li span:last-child{text-align:right;color:#e9c6d6}
+.more{background:var(--paper);padding:44px 0}.more h2{font-size:clamp(26px,4vw,38px)}.more ol{max-width:64ch;padding-left:1.3em}.more li{margin:8px 0}.more .row{margin-top:18px}
+.peek{display:none}@media(max-width:860px){.peek{display:flex;justify-content:center;text-align:center;margin-top:14px;padding-block:10px;width:100%}}.res{scroll-margin-top:12px}
+</style></head><body>
+<nav class="top"><div class="w"><a href="../../../index.html">All agents</a><a href="https://github.com/mneralla/ai-agents-portfolio/tree/main/agents/daily-mix-agent">Code and setup</a></div></nav>
+<main><div class="w"><h1>Which songs mix?</h1><p class="lead">Two songs blend when their keys sit together on this wheel and their speeds are close. Start with one of today's trending songs, or turn the wheel yourself.</p>
+<b id="cl">Trending on TikTok today (invented songs)</b><div class="chips" id="chips" role="group" aria-labelledby="cl"></div>
+<div class="play"><div><svg id="wheel" viewBox="0 0 440 440" role="group" aria-label="Key wheel"></svg>
+<div class="key"><span style="--c:#fff">Your key</span><span style="--c:#ffd3e0">Same number</span><span style="--c:#ff9fbd">One step away</span></div>
+<a class="btn solid peek" id="peek" href="#res"></a>
+<label for="bpm">Speed: <output id="bo"></output> BPM</label><input id="bpm" type="range" min="60" max="180">
+<label for="lim">Furthest apart allowed: <output id="lo"></output> BPM</label><input id="lim" type="range" min="2" max="12"></div>
+<section class="res" id="res"><h2 id="rt" tabindex="-1"></h2><p id="rs" role="status"></p><button class="btn" id="undo" hidden style="margin-top:12px"></button><ol id="hits"></ol><details><summary id="ws"></summary><ul id="why"></ul></details></section></div></div>
+<section class="more"><div class="w"><h2>How the list is ranked</h2><ol><li>Same key number first, then one step away.</li><li>Closest speed, in groups: 0 to 5, 6 to 10, then 11 to 12 BPM apart.</li><li>Higher on TikTok.</li><li>Higher on US Spotify.</li></ol><p style="max-width:64ch;margin-top:12px">If websites disagree on a song's key, it goes to the bottom with a note.</p><p id="skip" style="max-width:64ch;margin-top:16px"></p>
+<div class="row"><a class="btn solid" href="https://github.com/mneralla/ai-agents-portfolio/blob/main/agents/daily-mix-agent/README.md#use-it-yourself">Set up your own</a><a class="btn" href="../page/index.html">See a morning report</a><a class="btn" href="https://www.tiktok.com/@djspottie">Hear the real mixes</a></div></div></section></main>
+<footer class="end"><div class="w"><span>Every song, artist and chart position is invented.</span><a href="../../../index.html">All agents</a></div></footer>
+<script type="module">
+import { RULES, buildReport, checkPair, findMatches, keyFit, pairId } from "../src/rules.js";
+import { MADE, SONGS } from "./songs.js";
+const $ = (i) => document.getElementById(i), E = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const find = (t) => SONGS.find((s) => s.title === t);
+const made = new Set(MADE.map(([a, b]) => pairId(find(a), find(b))));
+const today = buildReport(SONGS, { made: [...made] });
+const undo = [];
+let cur = today.songs[0], limit = RULES.maxBpmGap;
+
+const at = (r, d) => [220 + r * Math.sin(d * Math.PI / 180), 220 - r * Math.cos(d * Math.PI / 180)].map((n) => n.toFixed(1)).join(" ");
+const slice = (n, r1, r2) => { const a = n * 30 - 15, b = a + 30; return `M${at(r2, a)}A${r2} ${r2} 0 0 1 ${at(r2, b)}L${at(r1, b)}A${r1} ${r1} 0 0 0 ${at(r1, a)}Z`; };
+$("wheel").innerHTML = ["B", "A"].flatMap((l) => Array.from({ length: 12 }, (_, i) => {
+  const k = `${i + 1}${l}`, [r1, r2] = l === "B" ? [150, 216] : [84, 150], [x, y] = at((r1 + r2) / 2, (i + 1) * 30).split(" ");
+  return `<g role="button" tabindex="0" data-k="${k}" aria-label="Key ${k}"><path d="${slice(i + 1, r1, r2)}"/><text x="${x}" y="${+y + 7}">${k}</text></g>`;
+})).join("") + '<text class="mid" x="220" y="226" id="mk"></text><text class="mid2" x="220" y="252" id="mb"></text>';
+
+$("chips").innerHTML = today.songs.map((s, i) => `<button class="btn" data-i="${i}">#${s.tiktok} ${E(s.title)}</button>`).join("");
+$("skip").textContent = `Today the agent passed over ${today.skipped.map((s) => `#${s.tiktok} ${s.title} (${s.reason})`).join(", ")}. It always says why.`;
+
+function draw() {
+  const real = Boolean(cur.title), song = real ? cur : { ...cur, title: "", artist: "", beat: "4/4" };
+  document.querySelectorAll("#wheel g").forEach((g) => {
+    const on = g.dataset.k === cur.key;
+    g.setAttribute("class", on ? "on" : keyFit(cur.key, g.dataset.k) ?? "");
+    g.setAttribute("aria-pressed", on);
+  });
+  $("mk").textContent = cur.key; $("mb").textContent = `${cur.bpm} BPM`;
+  $("bpm").value = cur.bpm; $("bo").textContent = cur.bpm; $("lim").value = limit; $("lo").textContent = limit;
+  document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", today.songs[b.dataset.i].title === cur.title));
+  const opt = { made: [...made], maxBpmGap: limit }, hits = findMatches(song, SONGS, opt);
+  $("rt").textContent = real ? `${cur.title} mixes with` : `${cur.key} at ${cur.bpm} BPM mixes with`;
+  $("rs").textContent = hits.length ? `${hits.length} ${hits.length === 1 ? "song fits" : "songs fit"}, best first.` : "Nothing in this set fits. Try another key or a different speed.";
+  $("peek").textContent = hits.length ? `${hits.length} ${hits.length === 1 ? "song fits" : "songs fit"}. Best: ${hits[0].title}` : "No songs fit here";
+  $("hits").innerHTML = hits.map((m) => `<li><div><b>${E(m.title)}</b><small>${E(m.artist)}</small><small>${m.key}, ${m.fit === "same" ? "same number" : "one step away"}. ${m.warnings.some((x) => x.includes("BPM apart")) ? "" : m.gap ? `${m.gap} BPM apart. ` : "Same speed. "}${m.tiktok ? `TikTok #${m.tiktok}` : `US Spotify #${m.us}`}.</small>${m.warnings.length ? `<em>${E(m.warnings.join(". "))}</em>` : ""}</div>${real ? `<button class="btn" data-m="${E(m.title)}" aria-label="Mixed ${E(m.title)}">Mixed it</button>` : ""}</li>`).join("");
+  $("undo").hidden = !undo.length; if (undo.length) $("undo").textContent = `Undo: ${undo.at(-1)[2].title} × ${undo.at(-1)[1]}`;
+  const out = SONGS.map((s) => [s, checkPair(song, s, opt).reason]).filter(([, r]) => r && r !== "same song");
+  $("ws").textContent = `Why not the other ${out.length}?`;
+  $("why").innerHTML = out.map(([s, r]) => `<li><span>${E(s.title)}</span><span>${E(r)}</span></li>`).join("");
+}
+const custom = (o) => { cur = { key: cur.key, bpm: cur.bpm, ...o }; draw(); };
+$("wheel").addEventListener("click", (e) => { const g = e.target.closest("[data-k]"); if (g) custom({ key: g.dataset.k }); });
+$("wheel").addEventListener("keydown", (e) => { const g = e.target.closest("[data-k]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); custom({ key: g.dataset.k }); } });
+$("bpm").addEventListener("input", (e) => custom({ bpm: +e.target.value }));
+$("lim").addEventListener("input", (e) => { limit = +e.target.value; draw(); });
+$("chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { cur = today.songs[b.dataset.i]; draw(); } });
+$("hits").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { const m = find(b.dataset.m), id = pairId(cur, m); made.add(id); undo.push([id, m.title, cur]); draw(); $("rt").focus({ preventScroll: true }); } });
+$("undo").addEventListener("click", () => { const [id, , song] = undo.pop(); made.delete(id); cur = song; draw(); $("rt").focus({ preventScroll: true }); });
+draw();
+</script></body></html>

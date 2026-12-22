@@ -1,0 +1,332 @@
+{
+  "_comment": "Fake inbox. All merchants, addresses and codes are invented. `llm` is what the mocked classifier returns for that message. Dates are relative to TODAY=2026-12-20 in conftest.py.",
+  "emails": [
+    {
+      "message_id": "m-voucher-old",
+      "thread_id": "t-voucher-old",
+      "sender": "Northwind Pottery <gifts@northwindpottery.example>",
+      "subject": "Your gift voucher",
+      "received_at": "2024-11-02T15:00:00+00:00",
+      "body": "Someone sent you a pottery class! Voucher value: $150.00. Code: QWER TYUI ZXCV",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Gift voucher with a stated value.",
+        "category": "gift_card",
+        "merchant": "Northwind Pottery",
+        "amount": 150,
+        "currency": "USD",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-survey",
+      "thread_id": "t-survey",
+      "sender": "Contoso Research <noreply@rewards.example>",
+      "subject": "Thank you for completing our study",
+      "received_at": "2026-12-15T18:00:00+00:00",
+      "body": "Your $30.00 reward is ready. Redemption code: ABCD-EFGH-JKLM. Card number 4111 1111 1111 1111. Expires 2027-01-09.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Survey payout with amount and expiry.",
+        "category": "survey_payout",
+        "merchant": "Contoso Research",
+        "amount": 30,
+        "currency": "USD",
+        "expires_on": "2027-01-09",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-sweeps",
+      "thread_id": "t-sweeps",
+      "sender": "Big Box <news@bigbox.example>",
+      "subject": "Enter to win a $1,000 gift card",
+      "received_at": "2026-12-16T12:00:00+00:00",
+      "body": "One lucky winner...",
+      "labels": [],
+      "llm": {
+        "is_free_cash": false,
+        "reason": "Sweepstakes.",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-discount",
+      "thread_id": "t-discount",
+      "sender": "Big Box <news@bigbox.example>",
+      "subject": "25% off everything this weekend",
+      "received_at": "2026-12-17T12:00:00+00:00",
+      "body": "Use code SAVE25.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": false,
+        "reason": "Discount code.",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-adcredit",
+      "thread_id": "t-adcredit",
+      "sender": "AdPlatform <noreply@ads.example>",
+      "subject": "Get a $300 credit to launch your first campaign",
+      "received_at": "2026-12-18T09:00:00+00:00",
+      "body": "Spend $300 and we'll match it with $300 in ad credit.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": false,
+        "reason": "Requires spending money first.",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-pdf",
+      "thread_id": "t-pdf",
+      "sender": "Tailspin Books <hello@tailspinbooks.example>",
+      "subject": "A gift for you",
+      "received_at": "2026-12-14T10:00:00+00:00",
+      "body": "You've received a Tailspin Books gift card. See the attached PDF.",
+      "attachment_text": "Tailspin Books gift card. Value $40.00. Valid until 2027-02-28.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Gift card; value and expiry in attachment.",
+        "category": "gift_card",
+        "merchant": "Tailspin Books",
+        "amount": 40,
+        "currency": "USD",
+        "expires_on": "2027-02-28",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-tripcredit",
+      "thread_id": "t-tripcredit",
+      "sender": "Fabrikam Air <no-reply@fabrikamair.example>",
+      "subject": "Your trip credit",
+      "received_at": "2026-10-01T12:00:00+00:00",
+      "body": "Trip credit amount: $200.00. Expires 2027-10-01.",
+      "labels": [
+        "Free cash"
+      ],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Airline trip credit.",
+        "category": "travel_credit",
+        "merchant": "Fabrikam Air",
+        "amount": 200,
+        "currency": "USD",
+        "expires_on": "2027-10-01",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-tripcredit-redeemed",
+      "thread_id": "t-tripcredit-redeemed",
+      "sender": "Fabrikam Air <no-reply@fabrikamair.example>",
+      "subject": "Your trip credit was redeemed",
+      "received_at": "2026-12-12T12:00:00+00:00",
+      "body": "Your trip credit was redeemed. Amount redeemed: $200.00.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": false,
+        "reason": "Redemption notice; credit fully used.",
+        "category": "travel_credit",
+        "merchant": "Fabrikam Air",
+        "amount": 200,
+        "currency": "USD",
+        "fully_used": true
+      }
+    },
+    {
+      "message_id": "m-coffee",
+      "thread_id": "t-coffee",
+      "sender": "Litware Coffee <cards@litwarecoffee.example>",
+      "subject": "Your Litware Coffee eGift",
+      "received_at": "2026-09-01T12:00:00+00:00",
+      "body": "Balance: $40.00. Expires 2027-02-03.",
+      "labels": [
+        "Free cash"
+      ],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "eGift with balance and expiry.",
+        "category": "gift_card",
+        "merchant": "Litware Coffee",
+        "amount": 40,
+        "currency": "USD",
+        "expires_on": "2027-02-03",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-used",
+      "thread_id": "t-used",
+      "sender": "Fourth Coffee <cards@fourthcoffee.example>",
+      "subject": "Fourth Coffee gift card",
+      "received_at": "2026-12-16T12:00:00+00:00",
+      "body": "Here is your $60 gift card.",
+      "labels": [
+        "Free cash",
+        "Free cash/Used"
+      ],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Gift card.",
+        "category": "gift_card",
+        "merchant": "Fourth Coffee",
+        "amount": 60,
+        "currency": "USD",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-split-a",
+      "thread_id": "t-split",
+      "sender": "Wide World Tea <cards@wideworldtea.example>",
+      "subject": "Your Wide World Tea gift card",
+      "received_at": "2026-08-01T12:00:00+00:00",
+      "body": "Here is your $50 gift card.",
+      "labels": [
+        "Free cash"
+      ],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Gift card.",
+        "category": "gift_card",
+        "merchant": "Wide World Tea",
+        "amount": 50,
+        "currency": "USD",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-split-b",
+      "thread_id": "t-split",
+      "sender": "Me <user@example.com>",
+      "subject": "Re: Your Wide World Tea gift card",
+      "received_at": "2026-08-02T12:00:00+00:00",
+      "body": "(user's own reply; the user labelled this message as used)",
+      "labels": [
+        "Free cash/Used"
+      ],
+      "llm": {
+        "is_free_cash": false,
+        "reason": "Reply.",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-coffee-reminder",
+      "thread_id": "t-coffee",
+      "sender": "Litware Coffee <cards@litwarecoffee.example>",
+      "subject": "Reminder: your Litware Coffee eGift",
+      "received_at": "2026-12-17T12:00:00+00:00",
+      "body": "You still have $40.00 on your eGift. Expires 2027-02-03.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Reminder of an existing eGift balance.",
+        "category": "gift_card",
+        "merchant": "Litware Coffee",
+        "amount": 40,
+        "currency": "USD",
+        "expires_on": "2027-02-03",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-rewards-1",
+      "thread_id": "t-rewards",
+      "sender": "Woodgrove Bank Rewards <giftcards@woodgrovebank.example>",
+      "subject": "Here is your rewards gift card",
+      "received_at": "2023-03-14T10:00:00+00:00",
+      "body": "You redeemed 12,000 Woodgrove Rewards points for a $120.00 Proseware digital gift card. Select View card to see your card number and PIN. This card has no expiration date.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Gift card bought with points; it now belongs to the recipient.",
+        "category": "gift_card",
+        "merchant": "Proseware",
+        "amount": 120,
+        "currency": "USD",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-rewards-2",
+      "thread_id": "t-rewards",
+      "sender": "Woodgrove Bank Rewards <giftcards@woodgrovebank.example>",
+      "subject": "Here is your rewards gift card",
+      "received_at": "2023-03-14T10:05:00+00:00",
+      "body": "You redeemed 12,000 Woodgrove Rewards points for a $120.00 Proseware digital gift card. Select View card to see your card number and PIN. This card has no expiration date.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Gift card bought with points; it now belongs to the recipient.",
+        "category": "gift_card",
+        "merchant": "Proseware",
+        "amount": 120,
+        "currency": "USD",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-rewards-3",
+      "thread_id": "t-rewards",
+      "sender": "Woodgrove Bank Rewards <giftcards@woodgrovebank.example>",
+      "subject": "Here is your rewards gift card",
+      "received_at": "2023-03-14T10:10:00+00:00",
+      "body": "You redeemed 7,500 Woodgrove Rewards points for a $75.00 Proseware digital gift card. Select View card to see your card number and PIN. This card has no expiration date.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Gift card bought with points; it now belongs to the recipient.",
+        "category": "gift_card",
+        "merchant": "Proseware",
+        "amount": 75,
+        "currency": "USD",
+        "fully_used": false
+      }
+    },
+    {
+      "message_id": "m-rewards-reminder",
+      "thread_id": "t-rewards",
+      "sender": "Woodgrove Bank Rewards <giftcards@woodgrovebank.example>",
+      "subject": "Reminder: your rewards gift card is waiting",
+      "received_at": "2023-04-02T15:00:00+00:00",
+      "body": "Your $120.00 Proseware gift card is ready to use. Open the original email to see your card details.",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Reminder about a gift card the recipient holds.",
+        "category": "gift_card",
+        "merchant": "Proseware",
+        "amount": 120,
+        "currency": "USD",
+        "fully_used": false,
+        "is_reminder": true
+      }
+    },
+    {
+      "message_id": "m-gift-with-order",
+      "thread_id": "t-gift-with-order",
+      "sender": "Wingtip Toys <gifts@wingtiptoys.example>",
+      "subject": "Alex sent you a gift card",
+      "received_at": "2023-05-20T09:00:00+00:00",
+      "body": "Alex sent you a $35.00 Wingtip Toys gift card. Order number: A-42. Enjoy your gift!",
+      "labels": [],
+      "llm": {
+        "is_free_cash": true,
+        "reason": "Someone else sent this gift card; an order number alone is not a purchase.",
+        "category": "gift_card",
+        "merchant": "Wingtip Toys",
+        "amount": 35,
+        "currency": "USD",
+        "fully_used": false,
+        "is_gift_purchase": false
+      }
+    }
+  ]
+}

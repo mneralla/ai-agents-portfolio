@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "free-cash-agent"
+version = "0.1.0"
+description = "Finds unused gift cards, credits and payouts in Gmail, labels them, and flags what's about to expire."
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=2.20,<3",
+  "pydantic>=2.7,<3",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+gmail = [
+  "google-api-python-client>=2.130,<3",
+  "google-auth-oauthlib>=1.2,<2",
+  "pypdf>=4.2,<7",
+]
+dev = [
+  "pypdf>=4.2,<7",
+  "pytest>=8.2,<10",
+  "ruff>=0.5,<1",
+]
+
+[project.scripts]
+free-cash = "free_cash_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/free_cash_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

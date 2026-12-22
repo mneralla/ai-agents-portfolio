@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maanasa Neralla: AI agents</title>
+<meta name="description" content="AI agents built to do real chores: one finds songs that mix well, one finds forgotten gift cards. Try each one in your browser.">
+<meta name="claude:search" content="A portfolio of AI agents by Maanasa Neralla. Two large illustrated tiles, one with spinning records and one with an open envelope, each open an interactive demo. Below is how each agent is built and checked.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.intro{padding:26px 0 34px}.intro h1{font-size:clamp(36px,7.4vw,76px);max-width:15ch}.intro p{max-width:56ch;margin-top:16px;font-size:19px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.tile{padding:30px max(20px,calc((100vw - 1160px)/2 + 20px)) 38px 20px;display:flex;flex-direction:column}
+.tile:first-child{padding-left:max(20px,calc((100vw - 1160px)/2 + 20px));padding-right:28px}.tile:last-child{padding-left:28px}
+@media(max-width:879px){.tile,.tile:first-child,.tile:last-child{padding-inline:20px}}
+.mix{background:var(--hot)}.cash{background:var(--green);color:var(--white)}
+.tile svg{width:100%;height:auto;max-height:300px;margin-bottom:20px}
+.tile h2{font-size:clamp(28px,4.4vw,42px)}.tile p{margin:10px 0 18px;max-width:46ch}.tile .row{margin-top:auto}
+.cash .solid{background:var(--mint);border-color:var(--mint);color:var(--ink)}.cash :focus-visible{outline-color:var(--white)}
+.spin{transform-box:fill-box;transform-origin:center}.tile:hover .spin,.tile:focus-within .spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.card{transition:transform .35s}.cash:hover .card,.cash:focus-within .card{transform:translateY(-16px)}
+</style></head><body>
+<nav class="top"><div class="w"><span>Maanasa Neralla</span><span class="row" style="gap:22px"><a href="#built">How they're built</a><a href="https://github.com/mneralla/ai-agents-portfolio">GitHub</a></span></div></nav>
+<header class="intro"><div class="w"><h1>I build AI agents for chores I'd rather not do</h1><p>Each one started as something I needed for myself. Try them here with made-up data, then take the instructions and run your own.</p></div></header>
+<main>
+<div class="tiles">
+<section class="tile mix">
+<svg viewBox="0 0 480 250" role="img" aria-label="Two records whose labels read 5A, 86 BPM and 5B, 88 BPM"><g class="spin"><circle cx="150" cy="125" r="118" fill="#22101c"/><g fill="none" stroke="#5a3a4e" stroke-width="1.5"><circle cx="150" cy="125" r="104"/><circle cx="150" cy="125" r="90"/><circle cx="150" cy="125" r="76"/><circle cx="150" cy="125" r="63"/></g><path d="M50 92A106 106 0 0 1 98 33" fill="none" stroke="#a88399" stroke-width="6" stroke-linecap="round"/></g><circle cx="150" cy="125" r="50" fill="#ffd3e0"/><g class="spin"><circle cx="340" cy="125" r="118" fill="#22101c"/><g fill="none" stroke="#5a3a4e" stroke-width="1.5"><circle cx="340" cy="125" r="104"/><circle cx="340" cy="125" r="90"/><circle cx="340" cy="125" r="76"/><circle cx="340" cy="125" r="63"/></g><path d="M240 92A106 106 0 0 1 288 33" fill="none" stroke="#a88399" stroke-width="6" stroke-linecap="round"/></g><circle cx="340" cy="125" r="50" fill="#fff7fa"/><g text-anchor="middle" fill="#22101c" font-family="Bowlby One,sans-serif" font-size="32"><text x="150" y="129">5A</text><text x="340" y="129">5B</text></g><g text-anchor="middle" fill="#22101c" font-family="Figtree,sans-serif" font-weight="700" font-size="16"><text x="150" y="152">86 BPM</text><text x="340" y="152">88 BPM</text></g></svg>
+<h2>Daily Mix Agent</h2><p>Finds songs trending on TikTok each morning and pairs them with songs in a matching key and speed, ready to mash up. I post the mixes on TikTok as <a href="https://www.tiktok.com/@djspottie">@djspottie</a>.</p>
+<div class="row"><a class="btn solid" href="agents/daily-mix-agent/demo/index.html">Mix some songs</a><a class="btn" href="https://github.com/mneralla/ai-agents-portfolio/tree/main/agents/daily-mix-agent">See how it works</a></div></section>
+<section class="tile cash">
+<svg viewBox="0 0 480 250" role="img" aria-label="A forty dollar gift card sliding out of an open envelope"><path d="M80 112 240 14l160 98z" fill="#08402f"/><g class="card"><rect x="118" y="40" width="244" height="150" rx="14" fill="#ff5c2b"/><rect x="118" y="66" width="244" height="22" fill="#22101c"/><text x="140" y="126" font-family="Bowlby One,sans-serif" font-size="34" fill="#22101c">$40</text><text x="226" y="122" font-family="Figtree,sans-serif" font-weight="700" font-size="17" fill="#22101c">Use by Feb 28</text></g><path d="M80 112v112a12 12 0 0 0 12 12h296a12 12 0 0 0 12-12V112L240 196z" fill="#bfeed6"/><path d="m84 232 118-56M396 232l-118-56" stroke="#0c5b44" stroke-width="3" fill="none"/></svg>
+<h2>Free Cash Agent</h2><p>Searches Gmail for gift cards, payouts and credits you forgot about, keeps a list and warns you before they expire.</p>
+<div class="row"><a class="btn solid" href="agents/free-cash-agent/demo/index.html">Sort an inbox</a><a class="btn" href="https://github.com/mneralla/ai-agents-portfolio/tree/main/agents/free-cash-agent">See how it works</a></div></section>
+</div>
+<style>
+.built{padding:64px 0 70px}.built h2{font-size:clamp(28px,4.6vw,46px);max-width:18ch}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 34px;counter-reset:n}
+.steps li{counter-increment:n;border-top:4px solid var(--ink);padding-top:14px}.steps h3{font-size:22px;margin-bottom:6px}.steps h3::before{content:counter(n) ". "}
+</style>
+<section class="built" id="built"><div class="w"><h2>One agent builds it, another checks it</h2>
+<ol class="steps"><li><h3>Build</h3><p>A builder agent turns the original into documented, tested work with every personal detail removed, then opens a pull request.</p></li><li><h3>Review</h3><p>A separate reviewer that didn't write it checks privacy, runs the tests and confirms the docs match the code.</p></li><li><h3>Merge</h3><p>I read the review and decide. Neither agent merges its own work.</p></li></ol></div></section>
+</main>
+<footer class="end"><div class="w"><span>© 2026 Maanasa Neralla. All rights reserved. Everything in the demos is invented.</span><span class="row" style="gap:22px"><a href="https://www.tiktok.com/@djspottie">Mixes on TikTok</a><a href="https://github.com/mneralla/ai-agents-portfolio">Code on GitHub</a></span></div></footer>
+</body></html>

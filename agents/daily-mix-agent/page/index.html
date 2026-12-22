@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Report page template. It draws itself from report.json, which the agent replaces each morning.
+     "Mixed it" needs a Claude artifact with the database capability; without one the button is hidden. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily mix picks</title>
+<meta name="claude:search" content="A daily report of three songs trending on TikTok in the US, each with songs that mix well with it by key and BPM. Two overlapping records show the mix of the day. Each song has listening links, and a button marks a pair as mixed so it leaves the list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f1b);--ink:light-dark(#22101c,#fdeef3);--soft:light-dark(#6d4f60,#cfa9bd);--line:light-dark(#ecd3de,#472a40);--hot:#ff5c2b;--on:#22101c;--pink:light-dark(#ffd9e4,#4b1f3a);--link:light-dark(#a3124f,#ff9dbf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bowlby One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}.w{max-width:760px;margin:auto;padding:0 18px}
+a,button{font:600 15px/1 Figtree,system-ui,sans-serif;min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;border-radius:22px;border:1.5px solid currentColor;background:none;color:inherit;text-decoration:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+svg.i{width:15px;height:15px;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--hot);color:var(--on);padding:22px 0 26px}
+header h1{font-size:clamp(30px,8.4vw,48px);margin:6px 0 4px}
+.rec{display:block;width:100%;max-width:470px;margin:10px auto 6px}
+.disc{transform-box:fill-box;transform-origin:center;animation:s 9s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.hero h2{font-size:clamp(21px,5.8vw,30px);margin:2px 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.solid{background:var(--on);color:#fff;border-color:var(--on)}
+</style>
+<header><div class="w"><p id="date"></p><h1 id="hi">Loading today's picks…</h1><div class="hero" id="hero"></div></div></header>
+<style>
+main section{padding:30px 0 10px;background:light-dark(#ffe9f0,#5c2447);--soft:light-dark(#573748,#e3bfd1);--link:light-dark(#7d0b3a,#ffb3cd)}main section:nth-child(2){background:light-dark(#ffc6d8,#45193a)}main section:nth-child(n+3){background:light-dark(#ff9fbd,#2e1028)}
+.top{display:flex;gap:14px;align-items:flex-start}
+.rank{flex:none;font-family:"Bowlby One",sans-serif;font-size:22px;background:var(--hot);color:var(--on);border-radius:14px;padding:8px 10px;line-height:1;text-align:center}.rank small{display:block;font:600 13px/1.3 Figtree,sans-serif}
+section h2{font-size:clamp(24px,6.6vw,34px);overflow-wrap:anywhere}.by{color:var(--soft)}
+ul{list-style:none;margin:16px 0 0;padding:0}li{border-top:1.5px solid var(--line);padding:16px 0}section li{border-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+li b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.f{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px;font-weight:600}.win,.warn{font-weight:600;margin-top:5px;color:var(--link)}
+.done b{text-decoration:line-through}.done .f,.done .warn,.done .win{display:none}
+footer{padding:26px 0 46px;color:var(--soft);font-size:15px}footer p{margin-bottom:8px}
+</style>
+<main id="list"></main>
+<footer><div class="w"><p id="src"></p><p id="tip"></p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const play='<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
+let R=null,db=null,mixed={};
+const id=(a,b)=>[a.title+' '+a.artist,b.title+' '+b.artist].map(s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)).sort().join('--');
+const https=u=>/^https:\/\//.test(u||'')?u:'';
+const spot=s=>/^[A-Za-z0-9]{22}$/.test(s.track||'')?'https://open.spotify.com/track/'+s.track:'https://open.spotify.com/search/'+encodeURIComponent(s.title+' '+s.artist);
+const listen=s=>(https(s.clip)?`<a href="${E(s.clip)}" aria-label="Hear a clip of ${E(s.title)}">${play}Clip</a>`:'')+`<a href="${E(spot(s))}" aria-label="${E(s.title)} on Spotify">Spotify</a>`;
+const facts=s=>`<div class="f"><span>${E(s.key)}</span><span>${E(s.bpm)} BPM</span>${s.tiktok?`<span>TikTok #${E(s.tiktok)}</span>`:''}${s.us?`<span>US Spotify #${E(s.us)}</span>`:''}</div>`;
+const mark=(i,j,k)=>db?`<button data-i="${i}" data-j="${j}">${mixed[k]?'Undo':'Mixed it'}</button>`:'';
+const disc=(x,s,c)=>`<g class="disc"><circle cx="${x}" cy="120" r="108" fill="#22101c"/>${[96,84,72,60].map(r=>`<circle cx="${x}" cy="120" r="${r}" fill="none" stroke="#5a3a4e" stroke-width="1.5"/>`).join('')}<path d="M${x-92} 88A98 98 0 0 1 ${x-46} 34" fill="none" stroke="#a88399" stroke-width="5" stroke-linecap="round"/></g><circle cx="${x}" cy="120" r="47" fill="${c}"/><text x="${x}" y="122" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="29" fill="#22101c">${E(s.key)}</text><text x="${x}" y="144" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="16" fill="#22101c">${E(s.bpm)} BPM</text>`;
+// The first unmixed pair with a settled key; a disputed one only when nothing else is left.
+const headline=(songs,isMixed)=>{const all=songs.flatMap((s,i)=>s.matches.map((m,j)=>[s,m,i,j])).filter(([s,m])=>!isMixed(s,m));return all.find(([,m])=>!/^Sites disagree/.test(m.warn||''))||all[0]||null};
+function draw(){
+  if(!R)return;
+  $('date').textContent=new Date(R.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  $('hi').textContent=R.greeting;
+  const h=headline(R.songs,(s,m)=>mixed[id(s,m)]);
+  $('hero').innerHTML=h?`<svg class="rec" viewBox="0 0 420 240" role="img" aria-label="Two records: ${E(h[0].title)} in ${E(h[0].key)} and ${E(h[1].title)} in ${E(h[1].key)}">${disc(116,h[0],'#ffd9e4')}${disc(304,h[1],'#fff')}</svg><p><b>Mix this today</b></p><h2>${E(h[0].title)} × ${E(h[1].title)}</h2><p>${E(h[0].artist)} and ${E(h[1].artist)}. ${E(h[0].title)} is #${E(h[0].tiktok)} on TikTok, and the two are ${Math.abs(h[0].bpm-h[1].bpm)} BPM apart.</p>${/^Sites disagree/.test(h[1].warn||'')?`<p><b>${E(h[1].warn)}</b></p>`:''}<div class="acts">${db?`<button class="solid" data-i="${h[2]}" data-j="${h[3]}">Mixed it</button>`:''}<a href="${E(spot(h[0]))}">${E(h[0].title)}</a><a href="${E(spot(h[1]))}">${E(h[1].title)}</a></div>`:'<h2>You mixed them all.</h2><p>Fresh picks tomorrow morning.</p>';
+  $('list').innerHTML=R.songs.map((s,i)=>`<section><div class="w"><div class="top"><div class="rank">#${E(s.tiktok)}<small>TikTok</small></div><div><h2>${E(s.title)}</h2><p class="by">${E(s.artist)}${s.label?' · '+E(s.label):''}</p></div></div>${facts({...s,tiktok:null})}<div class="acts">${listen(s)}</div><ul>${s.matches.map((m,j)=>{const k=id(s,m);return`<li class="${mixed[k]?'done':''}"><b>${E(m.title)}</b><p class="by">${E(m.artist)}</p>${facts(m)}${m.note?`<p class="win">${E(m.note)}</p>`:''}${m.warn?`<p class="warn">${E(m.warn)}</p>`:''}<div class="acts">${listen(m)}${mark(i,j,k)}</div></li>`}).join('')}</ul></div></section>`).join('');
+  $('src').textContent=`${R.notice?R.notice+' ':''}TikTok chart from ${R.tiktokDate}. US Spotify chart from ${R.spotifyDate}.`;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-i]');if(!b||!db)return;
+  const s=R.songs[b.dataset.i],m=s.matches[b.dataset.j],k=id(s,m),d=db.doc('mixed/'+k);b.disabled=true;
+  try{if(mixed[k])await d.delete();else await d.set({song1:s.title+' – '+s.artist,song2:m.title+' – '+m.artist,date:new Date().toLocaleDateString('en-CA')});$('tip').textContent=''}
+  catch{b.disabled=false;$('tip').textContent="That didn't save. Try again, or tell Claude which two songs you mixed."}
+});
+fetch('report.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(r=>{R=r;draw()}).catch(()=>{$('hi').textContent="Today's picks didn't load. Reopen the page to try again."});
+(async()=>{try{db=await window.claude?.use?.('db')||null}catch{db=null}
+  if(!db)return;draw();
+  db.collection('mixed').onSnapshot(q=>{mixed={};q.docs.forEach(x=>mixed[x.id]=1);draw()},()=>{$('tip').textContent="Your mixed list didn't load, so some pairs may be ones you already made."});
+})();
+}
+</script></body></html>
