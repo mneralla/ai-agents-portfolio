@@ -22,7 +22,9 @@ flowchart TD
 
 ## Try the demo
 
-Sort seven invented emails and see what the agent decides, and why:
+Sort seven invented emails and see what the agent decides, and why.
+
+**[Open the live demo](https://mneralla.github.io/ai-agents-portfolio/agents/free-cash-agent/demo/index.html)**, or run it on your computer:
 
 ```bash
 # from the repository root, then open http://localhost:8000/agents/free-cash-agent/demo/
