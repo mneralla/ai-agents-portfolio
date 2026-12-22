@@ -21,6 +21,8 @@ flowchart TD
 
 Turn the key wheel, change the BPM and see which songs fit, and why the others don't. All songs are invented.
 
+**[Open the live demo](https://mneralla.github.io/ai-agents-portfolio/agents/daily-mix-agent/demo/index.html)**, or run it on your computer:
+
 ```bash
 # from the repository root, then open http://localhost:8000/agents/daily-mix-agent/demo/
 python3 -m http.server --bind 127.0.0.1
